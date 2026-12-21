@@ -372,7 +372,7 @@ final class SieClientTest extends TestCase
             'GET',
             'https',
         );
-        $mockResponse = $this->createMock(ResponseInterface::class);
+        $mockResponse = $this->createStub(ResponseInterface::class);
         $mockResponse->method('getBody')->willReturn($body);
         $mockResponse->method('getStatusCode')->willReturn(200);
         $mockHttpClient->on($requestMatcher, $mockResponse);
@@ -386,7 +386,7 @@ final class SieClientTest extends TestCase
             'GET',
             'https',
         );
-        $mockException = new NetworkException('Network error', $this->createMock(RequestInterface::class));
+        $mockException = new NetworkException('Network error', $this->createStub(RequestInterface::class));
         $mockHttpClient->on($requestMatcher, $mockException);
     }
 }
