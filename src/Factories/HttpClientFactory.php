@@ -39,7 +39,7 @@ class HttpClientFactory
     public static function create(
         #[SensitiveParameter]string $token,
         array $plugins = [],
-        ClientInterface $httpClient = null,
+        ?ClientInterface $httpClient = null,
     ): ClientInterface {
         if (! $httpClient instanceof ClientInterface) {
             $httpClient = Psr18ClientDiscovery::find();
