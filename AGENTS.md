@@ -5,7 +5,7 @@
 - This is the `xint0/banxico-php` PHP client library for the Banco de Mexico SIE REST API.
 - Production code belongs under `src/`; PHPUnit tests belong under `tests/`.
 - Follow the PHP constraint and dependency definitions in `composer.json`.
-- The supported code base is PHP 8.2 or newer. Preserve strict types and PSR-12 style.
+- The current release line requires PHP 8.3 or newer. Preserve strict types and PSR-12 style.
 - Follow `/.phpcs.xml.dist` for coding standards and `phpstan.neon.dist` for static-analysis expectations.
 - Keep changes focused and preserve public API compatibility unless the requested change explicitly alters it.
 - Keep HTTP transport concerns under `src/Factories/`; response shape and data transformation belong in `ResponseParser`.
@@ -19,7 +19,8 @@
 - Run commands from the repository root.
 - Install Composer dependencies with `composer install --no-interaction --prefer-dist --no-progress` before validation.
 - PHIVE tools are configured in `.phive/phars.xml`; install or update them through the configured PHIVE setup rather than assuming host binaries exist.
-- PHP 8.2 is the minimum supported version; the GitHub Actions matrix covers PHP 8.2 through 8.5 on the 3.x branch.
+- Support PHP releases while upstream provides active or security-only support; exclude end-of-life PHP versions from CI.
+- The 4.x GitHub Actions matrix currently covers PHP 8.3 through 8.6. Keep it aligned with upstream PHP support status.
 - Prefer PhpStorm project functionality and existing run configurations when available. Use external shell commands when project tools cannot perform the operation.
 - Preserve unrelated working-tree changes. Inspect the implementation and related tests before editing, then review the diff for unintended changes.
 
