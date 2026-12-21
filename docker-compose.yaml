@@ -4,7 +4,7 @@ services:
     build:
       dockerfile: docker/php/Dockerfile
       args:
-        PHP_VERSION: ${PHP_VERSION:-8.2}
+        PHP_VERSION: ${PHP_VERSION:-8.3}
     volumes:
       - .:/usr/src/app
       - phive:/root/.phive
@@ -13,7 +13,7 @@ services:
     build:
       dockerfile: docker/phpstan/Dockerfile
       args:
-        PHP_VERSION: ${PHP_VERSION:-8.2}
+        PHP_VERSION: ${PHP_VERSION:-8.3}
     volumes:
       - .:/app
 
