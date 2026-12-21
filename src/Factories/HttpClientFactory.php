@@ -37,7 +37,7 @@ class HttpClientFactory
      *
      * @return ClientInterface
      */
-    public static function create(string $token, array $plugins = [], ClientInterface $httpClient = null): ClientInterface
+    public static function create(string $token, array $plugins = [], ?ClientInterface $httpClient = null): ClientInterface
     {
         if (! $httpClient) {
             $httpClient = Psr18ClientDiscovery::find();
