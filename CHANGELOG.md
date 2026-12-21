@@ -5,11 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/Xint0/banxico-php/compare/2.0.1...master)
+## [Unreleased](https://github.com/Xint0/banxico-php/compare/2.0.2...2.x)
 
-### Added
+## [2.0.2](https://github.com/Xint0/banxico-php/compare/2.0.1...2.0.2) 2026-12-20
 
-- Include PHP 8.4 in ci test job version matrix.
+### Changed
+
+- Test against supported PHP releases 8.3 through 8.6 and use Node.js 24-compatible GitHub Actions.
+- Default Docker and Docker Compose PHP versions to 8.3.
+- Remove Composer's deprecated `--no-suggest` option and declare the HTTP client parameter explicitly nullable.
+- Upgrade PHPUnit to 12.5 and PHP_CodeSniffer/PHP Code Beautifier and Fixer to 4.0.
 
 ## [2.0.1](https://github.com/Xint0/banxico-php/compare/2.0.0...2.0.1) 2024-11-30
 
