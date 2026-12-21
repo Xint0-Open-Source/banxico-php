@@ -16,6 +16,7 @@ namespace Xint0\BanxicoPHP;
 
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Client\ClientInterface;
+use SensitiveParameter;
 use Xint0\BanxicoPHP\Factories\HttpClientFactory;
 use Xint0\BanxicoPHP\Factories\RequestFactory;
 
@@ -37,12 +38,20 @@ class SieClient
     private readonly ResponseParser $responseParser;
 
     /**
-     * @var mixed[]
+     * @var array<string, mixed>
      */
     private array $params;
 
-    public function __construct(string $token, ?ClientInterface $httpClient = null, array $params = [])
-    {
+    /**
+     * @param  string  $token  Service authentication token.
+     * @param  ClientInterface|null  $httpClient  Optional HTTP client.
+     * @param  array{base_uri?:string}  $params  Optional client parameters.
+     */
+    public function __construct(
+        #[SensitiveParameter]string $token,
+        ?ClientInterface $httpClient = null,
+        array $params = [],
+    ) {
         $this->params = self::DEFAULT_PARAMS + $params;
         $this->httpClient = HttpClientFactory::create($token, [], $httpClient);
         $this->requestFactory = new RequestFactory($this->baseUri());
@@ -54,9 +63,9 @@ class SieClient
      * @param  string|null  $start_date  The start date in YYYY-MM-DD format, optional.
      * @param  string|null  $end_date  The end date in YYYY-MM-DD format, optional.
      *
-     * @return array|mixed
+     * @return numeric-string|array<string,numeric-string>|array<string,array<string,numeric-string>>
      */
-    public function fetchSeries(string $series, ?string $start_date = null, ?string $end_date = null)
+    public function fetchSeries(string $series, ?string $start_date = null, ?string $end_date = null): string | array
     {
         $request = $this->requestFactory->createRequest($series, $start_date, $end_date);
         try {
@@ -72,9 +81,9 @@ class SieClient
      * @param  string|null  $start_date  The start date in YYYY-MM-DD format, optional.
      * @param  string|null  $end_date  The end date in YYYY-MM-DD format, optional.
      *
-     * @return array|mixed
+     * @return numeric-string|array<string,numeric-string>|array<string,array<string,numeric-string>>
      */
-    public function exchangeRateUsdDetermination(?string $start_date = null, ?string $end_date = null)
+    public function exchangeRateUsdDetermination(?string $start_date = null, ?string $end_date = null): string | array
     {
         return $this->fetchSeries(self::SERIES_USD_EXCHANGE_RATE_DETERMINATION, $start_date, $end_date);
     }
@@ -83,15 +92,19 @@ class SieClient
      * @param  string|null  $start_date  The start date in YYYY-MM-DD format, optional.
      * @param  string|null  $end_date  The end date in YYYY-MM-DD format, optional.
      *
-     * @return array|mixed
+     * @return numeric-string|array<string,numeric-string>|array<string,array<string,numeric-string>>
      */
-    public function exchangeRateUsdLiquidation(?string $start_date = null, ?string $end_date = null)
+    public function exchangeRateUsdLiquidation(?string $start_date = null, ?string $end_date = null): string | array
     {
         return $this->fetchSeries(self::SERIES_USD_EXCHANGE_RATE_LIQUIDATION, $start_date, $end_date);
     }
 
     private function baseUri(): string
     {
+        if (! is_string($this->params['base_uri'])) {
+            throw new SieClientException('Base URI must be a string.');
+        }
+
         return $this->params['base_uri'];
     }
 }

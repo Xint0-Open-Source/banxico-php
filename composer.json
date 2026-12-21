@@ -20,7 +20,7 @@
         }
     ],
     "require": {
-        "php": ">=8.2",
+        "php": ">=8.3",
         "ext-json": "*",
         "php-http/client-common": "^2.0",
         "php-http/discovery": "^1.0",

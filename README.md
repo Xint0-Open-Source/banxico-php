@@ -10,11 +10,24 @@ fechas.
 
 El código de la serie se puede consultar en [catálogo de series del SIE].
 
+## Versiones y soporte de PHP
+
+| Línea de versión | Requisito de PHP en Composer | Estado |
+| --- | --- | --- |
+| 4.x (4.0.0) | `>=8.3` | Línea actual |
+| 3.x | `>=8.2` | Mantenimiento |
+| 2.x | `>=8.1` | Mantenimiento |
+| 1.x | `^7.4 \|\| ^8.0` | Sin mantenimiento |
+
+El proyecto da soporte únicamente a versiones de PHP que reciben soporte activo o de seguridad por parte de PHP. Las
+versiones de PHP que llegaron al fin de vida no están soportadas ni se prueban en CI. La matriz de CI se actualiza de
+acuerdo con el [ciclo de soporte de PHP].
+
 ## Instalación
 
 ### Requisitos
 
-- PHP `8.2` o más reciente.
+- PHP `8.3` o más reciente.
 - Cliente HTTP conforme a [PSR-18], cualquiera de la [lista de clientes y adaptadores] de [php-http.org].
 
 ### Utilizar Composer
@@ -95,3 +108,4 @@ Este paquete es software libre, se puede distribuir y/o modificarse bajo los té
 [lista de clientes y adaptadores]:https://docs.php-http.org/en/latest/clients.html
 [página de la API REST]:https://www.banxico.org.mx/SieAPIRest/service/v1/token
 [Licencia MIT]:/LICENSE
+[ciclo de soporte de PHP]:https://www.php.net/supported-versions.php

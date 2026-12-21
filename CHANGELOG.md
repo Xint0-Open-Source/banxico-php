@@ -5,12 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/Xint0/banxico-php/compare/2.0.1...master)
+## [Unreleased](https://github.com/Xint0/banxico-php/compare/4.0.0...4.x)
+
+## [4.0.0](https://github.com/Xint0/banxico-php/compare/3.0.0...4.0.0) 2026-12-20
+
+### Changed
+
+- Require PHP 8.3 or newer.
+
+## [3.0.0](https://github.com/Xint0/banxico-php/compare/2.0.1...3.0.0) 2026-01-17
 
 ### Added
 
-- Include PHP 8.4 in ci test job version matrix.
+- Include PHP 8.4, and 8.5 in ci test job version matrix.
+- Add rector/rector to development dependencies.
 - Add project agent instructions for repository tooling, validation, and AIR compatibility.
+
+### Changed
+
+- Increase phpstan level to 10.
+- Remove PHP 8.1 from ci test job matrix.
+- Apply rector code changes.
+- Add response verification in ResponseParser.
+- Add PHPDoc annotations in SieClient.
 
 ## [2.0.1](https://github.com/Xint0/banxico-php/compare/2.0.0...2.0.1) 2024-11-30
 
