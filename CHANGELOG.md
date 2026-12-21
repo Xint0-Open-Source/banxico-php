@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Include PHP 8.4, and 8.5 in ci test job version matrix.
 - Add rector/rector to development dependencies.
+- Add project agent instructions for repository tooling, validation, and AIR compatibility.
 
 ### Changed
 
